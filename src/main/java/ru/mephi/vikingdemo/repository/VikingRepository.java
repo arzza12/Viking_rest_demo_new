@@ -21,7 +21,6 @@ public class VikingRepository {
 
     private final JdbcTemplate jdbcTemplate;
 
-    // RowMapper преобразует строку ResultSet в объект VikingEntity
     private final RowMapper<VikingEntity> vikingRowMapper = (rs, rowNum) ->
             new VikingEntity(
                     rs.getInt("id"),
@@ -85,9 +84,6 @@ public class VikingRepository {
         return key.intValue();
     }
 
-    /**
-     * Частичное обновление викинга, обновляются только не-null поля запроса, добавляем SETчасть только для переданных полей.
-     */
     public void update(int id, VikingUpdateRequest request) {
         // Списки для динамического построения SQL
         List<String> setParts = new ArrayList<>();
@@ -120,7 +116,6 @@ public class VikingRepository {
             return;
         }
 
-        // Собираем финальный SQL
         String sql = "update vikings set " + String.join(", ", setParts) + " where id = ?";
         params.add(id); // id всегда последний параметр (соответствует WHERE id = ?)
 
